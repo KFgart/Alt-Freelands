@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Сервер</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1f2e, #0c0f1a);
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(30, 35, 50, 0.8);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid #3a7d34;
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        .logo {
+            font-size: 2.5em;
+            color: #3a7d34;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(58, 125, 52, 0.5);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .server-info {
+            color: #b0b7c6;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            font-size: 1.1em;
+        }
+        
+        .play-button {
+            display: inline-block;
+            padding: 18px 45px;
+            background: linear-gradient(to right, #3a7d34, #4caf50);
+            color: white;
+            text-decoration: none;
+            font-size: 1.4em;
+            font-weight: bold;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(58, 125, 52, 0.4);
+            letter-spacing: 1px;
+        }
+        
+        .play-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(58, 125, 52, 0.6);
+            background: linear-gradient(to right, #4caf50, #5dbe60);
+        }
+        
+        .play-button:active {
+            transform: translateY(1px);
+        }
+        
+        .server-details {
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(40, 45, 60, 0.6);
+            border-radius: 10px;
+            color: #8a9ba8;
+            font-size: 0.95em;
+        }
+        
+        .ip-address {
+            font-family: monospace;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            color: #3a7d34;
+            font-weight: bold;
+        }
+        
+        .minecraft-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .instructions {
+            margin-top: 25px;
+            font-size: 0.9em;
+            color: #7a8499;
+            line-height: 1.5;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+            
+            .logo {
+                font-size: 2em;
+            }
+            
+            .play-button {
+                padding: 15px 35px;
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="minecraft-icon">⛏️</div>
+        <h1 class="logo">Free Lands Vanilla</h1>
+        
+        <div class="server-info">
+            Присоединяйтесь к нашему выживанию в стиле Vanilla!
+            Исследуйте, стройте и создавайте вместе с другими игроками.
+        </div>
+        
+        <a href="minecraft://?addExternalServer=Free%20Lands%20Vanilla%20Bedrock|freelands.xyz:25801" 
+           class="play-button" 
+           id="playButton">
+            ▶ ИГРАТЬ
+        </a>
+        
+        <div class="server-details">
+            <p><strong>альтернативная ссылка на freelands, если осноной не работает (если основной работает то этот не работает)</strong></strong></p>
+            <div class="ip-address">freelands.xyz:25801</div>
+            <p>Версия: 1.21+</p>
+        </div>
+      
+    </div>
+
+    <script>
+        // Добавляем обработчик для кнопки
+        document.getElementById('playButton').addEventListener('click', function(e) {
+            // Резервный вариант на случай, если протокол minecraft:// не сработает
+            setTimeout(function() {
+                if (confirm('Если Minecraft не запустился, скопируйте IP-адрес для ручного добавления сервера?')) {
+                    // Копирование IP-адреса в буфер обмена
+                    const ip = 'freelands.xyz:25801';
+                    navigator.clipboard.writeText(ip).then(function() {
+                        alert('IP-адрес скопирован: ' + ip);
+                    }).catch(function() {
+                        prompt('Скопируйте этот IP-адрес:', ip);
+                    });
+                }
+            }, 1000);
+        });
+        
+        // Анимация при загрузке страницы
+        window.addEventListener('load', function() {
+            document.querySelector('.container').style.opacity = '0';
+            document.querySelector('.container').style.transform = 'translateY(20px)';
+            
+            setTimeout(function() {
+                document.querySelector('.container').style.transition = 'opacity 0.8s, transform 0.8s';
+                document.querySelector('.container').style.opacity = '1';
+                document.querySelector('.container').style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
